@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <title>Personal AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Personal AI</h1>
+    <span id="model-badge" class="badge" hidden></span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="chat" role="tab">Chat</button>
+    <button class="tab" data-tab="notes" role="tab">Notes</button>
+    <button class="tab" data-tab="settings" role="tab">Settings</button>
+  </nav>
+
+  <main>
+    <section id="view-chat" class="view active" role="tabpanel">
+      <div id="chat-log" class="chat-log" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" placeholder="Ask me anything…" autocomplete="off" enterkeyhint="send">
+        <button id="chat-send" type="submit" aria-label="Send">➤</button>
+      </form>
+    </section>
+
+    <section id="view-notes" class="view" role="tabpanel">
+      <form id="note-form" class="note-form">
+        <textarea id="note-input" rows="3" placeholder="Save a fact, preference, or memory…"></textarea>
+        <button type="submit">Save note</button>
+      </form>
+      <input id="note-search" type="search" placeholder="Search notes…">
+      <ul id="note-list" class="note-list"></ul>
+      <p id="note-count" class="muted"></p>
+    </section>
+
+    <section id="view-settings" class="view" role="tabpanel">
+      <form id="settings-form" class="settings-form">
+        <label>
+          API base URL
+          <input id="set-base-url" type="url" placeholder="https://api.openai.com/v1" required>
+        </label>
+        <label>
+          API key
+          <input id="set-api-key" type="password" placeholder="sk-…" autocomplete="off">
+        </label>
+        <label>
+          Model
+          <input id="set-model" type="text" placeholder="gpt-4o-mini" required>
+        </label>
+        <label>
+          Reply style (system prompt)
+          <textarea id="set-prompt" rows="4"></textarea>
+        </label>
+        <button type="submit">Save settings</button>
+        <button type="button" id="clear-chat" class="danger">Clear chat history</button>
+      </form>
+      <div class="presets">
+        <h2>Provider presets</h2>
+        <button type="button" data-preset="openai">OpenAI</button>
+        <button type="button" data-preset="groq">Groq</button>
+        <button type="button" data-preset="openrouter">OpenRouter</button>
+        <button type="button" data-preset="ollama">Ollama (local)</button>
+        <p class="muted">Your key is stored only on this device (localStorage) and sent directly to the provider you choose. For Ollama, start it with <code>OLLAMA_ORIGINS=*</code> so the browser is allowed to call it.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
